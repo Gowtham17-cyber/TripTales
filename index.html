@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TripTales – Share your journey, inspire the world. Explore inspiring travel stories and publish your own adventures.">
+  <title>TripTales – Share Your Journey, Inspire the World</title>
+
+  <!-- Google Fonts for Travel Magazine Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== A. NAVIGATION BAR ==================== -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <!-- TripTales Logo -->
+      <a href="#home" class="brand-logo" aria-label="TripTales Home">
+        <span class="logo-icon" aria-hidden="true">&#9992;</span>
+        <span class="logo-text">Trip<span>Tales</span></span>
+      </a>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#explore" class="nav-link">Explore Stories</a></li>
+        <li><a href="#write-story" class="nav-link">Write a Story</a></li>
+        <li><a href="#about" class="nav-link">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- ==================== B. HERO SECTION ==================== -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <p class="hero-tagline">Share your journey, inspire the world.</p>
+        <h1 class="hero-title">Every Journey Has a Story.</h1>
+        <p class="hero-subtitle">
+          Discover beautiful places and share your unforgettable travel experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#explore" class="btn btn-primary">Explore Stories</a>
+          <a href="#write-story" class="btn btn-secondary">Write Your Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== C. EXPLORE STORIES SECTION ==================== -->
+    <section class="section explore-section" id="explore">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Featured Destinations</span>
+          <h2 class="section-title">Explore Stories</h2>
+          <p class="section-subtitle">
+            Wander through misty hills, serene backwaters, and sun-kissed shores shared by fellow travelers.
+          </p>
+        </div>
+
+        <!-- Status message displayed after a user publishes a new story -->
+        <div id="publish-banner" class="publish-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Story Cards Grid (Populated and updated dynamically by script.js) -->
+        <div class="stories-grid" id="stories-grid">
+          <!-- Sample and user-submitted <article class="story-card"> items render here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== D. WRITE A STORY SECTION ==================== -->
+    <section class="section write-section" id="write-story">
+      <div class="container">
+        <div class="write-layout">
+          <!-- Left Editorial Intro -->
+          <div class="write-intro">
+            <span class="section-eyebrow">Become a Storyteller</span>
+            <h2 class="section-title">Write a Story</h2>
+            <p class="write-lead">
+              Whether it was a quiet sunrise in the hills or an unexpected detour by the sea, your words can spark someone else's next adventure.
+            </p>
+            <ul class="writing-tips">
+              <li>Give your story a memorable, evocative title.</li>
+              <li>Mention the city, region, or destination name.</li>
+              <li>Describe the sights, sounds, and favorite moments.</li>
+              <li>Add a photo link if you have one, or use our default scenic cover.</li>
+            </ul>
+          </div>
+
+          <!-- Right Story Submission Form -->
+          <div class="form-card">
+            <form id="story-form" class="story-form" novalidate>
+              <!-- Story Title Input -->
+              <div class="form-group">
+                <label for="story-title">Story Title <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="story-title"
+                  name="title"
+                  placeholder="e.g., Sunrise Over the Mist in Coorg"
+                  maxlength="100"
+                  required
+                >
+                <span class="error-message" id="title-error" role="alert"></span>
+              </div>
+
+              <!-- Travel Location Input -->
+              <div class="form-group">
+                <label for="story-location">Travel Location <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="story-location"
+                  name="location"
+                  placeholder="e.g., Coorg, Karnataka"
+                  maxlength="80"
+                  required
+                >
+                <span class="error-message" id="location-error" role="alert"></span>
+              </div>
+
+              <!-- Story Description Textarea -->
+              <div class="form-group">
+                <label for="story-description">Story Description <span class="required">*</span></label>
+                <textarea
+                  id="story-description"
+                  name="description"
+                  rows="5"
+                  placeholder="Share what made this journey unforgettable..."
+                  required
+                ></textarea>
+                <span class="error-message" id="description-error" role="alert"></span>
+              </div>
+
+              <!-- Optional Image URL Input -->
+              <div class="form-group">
+                <label for="story-image">Image URL <span class="optional">(optional)</span></label>
+                <input
+                  type="url"
+                  id="story-image"
+                  name="imageUrl"
+                  placeholder="https://example.com/destination-photo.jpg"
+                >
+                <span class="field-hint">Leave blank to use a curated default travel photograph.</span>
+                <span class="error-message" id="image-error" role="alert"></span>
+              </div>
+
+              <!-- Form-Level Error Summary -->
+              <div id="form-alert" class="form-alert" role="alert" hidden></div>
+
+              <!-- Publish Button -->
+              <button type="submit" class="btn btn-primary btn-submit">
+                Publish Story
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== F. ABOUT US SECTION ==================== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
+              alt="Scenic mountain lake surrounded by pine forests at golden hour"
+              class="about-image"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="about-content">
+            <span class="section-eyebrow">Our Mission</span>
+            <h2 class="section-title">About TripTales</h2>
+            <p>
+              <strong>TripTales</strong> is a community-driven travel journal built for explorers, dreamers, and everyday storytellers. We believe that the best travel guides aren't checklists—they are honest stories told by people who walked the trails, tasted local flavors, and paused to take in the view.
+            </p>
+            <p>
+              From the mist-wrapped tea estates of Munnar and Ooty to the snowy passes of Manali, the serene backwaters of Kerala, and the golden coastlines of Goa, every trip leaves behind memories worth preserving.
+            </p>
+            <blockquote class="about-quote">
+              "Share your journey, inspire the world."
+            </blockquote>
+            <a href="#write-story" class="btn btn-primary">Share Your Experience</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== READ MORE MODAL ==================== -->
+  <div
+    class="modal-backdrop"
+    id="story-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <button
+        type="button"
+        class="modal-close"
+        id="modal-close"
+        aria-label="Close story reader"
+      >
+        &times;
+      </button>
+      <div class="modal-image-wrap">
+        <img id="modal-image" src="" alt="" class="modal-image">
+      </div>
+      <div class="modal-body">
+        <span class="story-location-badge" id="modal-location"></span>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-description" id="modal-description"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== G. FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo footer-logo">
+          <span class="logo-icon" aria-hidden="true">&#9992;</span>
+          <span class="logo-text">Trip<span>Tales</span></span>
+        </a>
+        <p class="footer-tagline">Share your journey, inspire the world.</p>
+        <p class="footer-description">
+          An editorial space for travelers to document destinations, discover hidden gems, and inspire adventures around the globe.
+        </p>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="footer-nav">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#explore">Explore Stories</a></li>
+          <li><a href="#write-story">Write a Story</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Featured Destinations Column -->
+      <div class="footer-destinations">
+        <h3>Popular Places</h3>
+        <ul>
+          <li><a href="#explore">Ooty, Tamil Nadu</a></li>
+          <li><a href="#explore">Manali, Himachal Pradesh</a></li>
+          <li><a href="#explore">Goa Coastline</a></li>
+          <li><a href="#explore">Kerala &amp; Munnar</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 TripTales. All rights reserved.</p>
+        <p>Crafted with curiosity for travel storytellers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
